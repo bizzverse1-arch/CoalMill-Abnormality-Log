@@ -1,30 +1,24 @@
-# Coal Mill Abnormality Log — Android Project v1
+# Coal Mill Abnormality Log — Android starter project
 
-Native Android source project (Kotlin + Jetpack Compose + Room local database).
+Native Android project: Kotlin + Jetpack Compose + Room, designed for offline recording.
 
-## Included
-- Mill A–H selector as 2 rows × 4 tiles
-- New abnormality entry: area, short title, observation, action
-- Camera photo capture, timed video capture (5 sec / 10 sec / 1 min), custom duration, gallery attachment
+## App scope
+- Mill selector A–H (2 rows × 4 tiles)
+- Fast abnormality capture: area/component, short title, observation, optional action
+- Photo capture, video capture (5 sec / 10 sec / 1 minute / custom), gallery attachment
 - Automatic timestamp and shift label
-- Offline local Room storage
-- Records and Pending screens; mark records resolved
+- Offline records and status tracking (Open / Resolved)
+- Separate Reports & Statistics section: daily count and 30-day repeated-problem groups
 
-## Build
-1. Extract this ZIP.
-2. Open the `CoalMill_Abnormality_Android` folder in Android Studio.
-3. Allow Gradle sync and download dependencies.
-4. Build > Build APK(s). Minimum Android 8.0 (API 26).
+## Android build
+1. Open the `CoalMill_Abnormality_Android` project root in Android Studio or a compatible Android IDE.
+2. Sync Gradle; use JDK 17.
+3. Build APK from the Build menu.
+
+## GitHub upload
+Upload the contents of this folder to the repository root (do not upload the enclosing ZIP). For existing files, choose replace/overwrite when prompted. The empty `.github/workflows/main.yml` from the earlier upload is intentionally omitted.
 
 ## Notes
-- Video is recorded using the device camera app via Android's video capture intent. Duration limit is passed to the camera app; some camera apps may handle custom limits differently.
-- Media URI is stored in the entry. Android camera/gallery behavior can vary by device.
-- This is source v1. Build has not been executed in this environment because Android SDK/Gradle toolchain is not provisioned here.
-
-## Reports & Statistics (separate section)
-- Daily summary: today's occurrence count and distinct mill/problem combinations.
-- Recurrence analysis: groups repeated problems by mill, area, and abnormality title over the last 30 days.
-- Today's incidents list, separately from the recording workflow.
-
-## Build plugin adjustment
-- Switched Room annotation processing from KAPT to KSP to avoid the Kotlin KAPT plugin resolution failure reported during the first Android build.
+- Photo/video capture is delegated to the device camera app through Android capture intents; camera app behavior and video duration enforcement can vary.
+- This project uses KSP, not KAPT, for Room code generation.
+- Build has not been verified here because an Android SDK/Gradle build environment is not available in this session.
